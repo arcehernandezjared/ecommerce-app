@@ -1,0 +1,19 @@
+# .NET
+backend/**/bin/
+backend/**/obj/
+*.user
+
+# Angular / Node (frontend ya tiene su propio .gitignore, esto es respaldo)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Imágenes subidas en tiempo de ejecución (no son parte del código fuente)
+backend/src/SistemaParqueos.API/wwwroot/images/productos/*
+!backend/src/SistemaParqueos.API/wwwroot/images/productos/.gitkeep
+
+# IDEs / SO
+.vs/
+.idea/
+.DS_Store
+Thumbs.db

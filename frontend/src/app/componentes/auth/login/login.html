@@ -1,0 +1,35 @@
+<div class="tienda-tema auth-shell d-flex justify-content-center align-items-center py-5">
+  <div class="container d-flex justify-content-center">
+    <div class="card p-5 auth-card">
+      <h3 class="mb-4 text-center">Iniciar Sesión</h3>
+
+      @if (mensajeError()) {
+      <div class="alert alert-danger">{{ mensajeError() }}</div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="onIngresar()">
+        <div class="mb-3">
+          <label class="form-label">Correo</label>
+          <input type="email" class="form-control"  placeholder="Ingrese su correo" formControlName="correo" />
+          @if (formUtils.isValidField(loginForm, 'correo')) {
+          <span class="form-text text-danger">{{ formUtils.getFieldError(loginForm, 'correo') }}</span>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Contraseña</label>
+          <input type="password" class="form-control"  placeholder="Ingrese su contraseña" formControlName="password" />
+          @if (formUtils.isValidField(loginForm, 'password')) {
+          <span class="form-text text-danger">{{ formUtils.getFieldError(loginForm, 'password') }}</span>
+          }
+        </div>
+        <button type="submit" class="btn btn-primary w-100" [disabled]="procesando()">
+          {{ procesando() ? 'Ingresando...' : 'Ingresar' }}
+        </button>
+      </form>
+
+      <p class="text-center mt-3 mb-0">
+        ¿No tienes cuenta? <a [routerLink]="['/registro']">Regístrate</a>
+      </p>
+    </div>
+  </div>
+</div>

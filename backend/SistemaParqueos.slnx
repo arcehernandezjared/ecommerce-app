@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SistemaParqueos.AccesoDatos/SistemaParqueos.AccesoDatos.csproj" />
+    <Project Path="src/SistemaParqueos.API/SistemaParqueos.API.csproj" />
+    <Project Path="src/SistemaParqueos.Dominio/SistemaParqueos.Dominio.csproj" />
+    <Project Path="src/SistemaParqueos.LogicaNegocio/SistemaParqueos.LogicaNegocio.csproj" />
+    <Project Path="src/SistemaParqueos.Utilitarios/SistemaParqueos.Utilitarios.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,10 @@
+namespace SistemaParqueos.Dominio.DTOs.Cliente;
+
+public class ClienteActualizarDto
+{
+    public string Nombre { get; set; } = string.Empty;
+    public string Apellidos { get; set; } = string.Empty;
+    public string Correo { get; set; } = string.Empty;
+    public string? Telefono { get; set; }
+    public bool Activo { get; set; } = true;
+}

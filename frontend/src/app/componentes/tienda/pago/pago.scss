@@ -1,0 +1,120 @@
+:host {
+  display: block;
+}
+
+.panel-tienda-angosto {
+  max-width: 600px;
+}
+
+// Animación de pago aprobado (estilo pasarela de tarjeta: sello con anillos + check dibujándose)
+.pago-exito {
+  padding: 1.5rem 0 0.5rem;
+  animation: pago-exito-entrada 0.4s ease-out;
+}
+
+.pago-exito-sello {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pago-exito-anillo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--tienda-success, #27ae60);
+  opacity: 0;
+  animation: pago-anillo 1.6s ease-out 0.5s infinite;
+}
+
+.pago-exito-anillo-2 {
+  animation-delay: 1.3s;
+}
+
+.pago-check {
+  width: 72px;
+  height: 72px;
+  position: relative;
+  z-index: 1;
+  animation: pago-check-pop 0.4s cubic-bezier(0.25, 1.5, 0.5, 1) 0.15s both;
+}
+
+.pago-check-circulo {
+  stroke: var(--tienda-success, #27ae60);
+  stroke-width: 2.5;
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: pago-trazo 0.5s cubic-bezier(0.65, 0, 0.45, 1) 0.15s forwards;
+}
+
+.pago-check-marca {
+  stroke: var(--tienda-success, #27ae60);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: pago-trazo 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+}
+
+.pago-exito-titulo {
+  color: var(--tienda-success, #27ae60);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.pago-exito-monto {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--tienda-dark, #2c3e50);
+  margin-bottom: 0.25rem;
+}
+
+.pago-exito-detalle {
+  color: var(--tienda-muted, #7f8c8d);
+  margin-bottom: 0;
+}
+
+@keyframes pago-exito-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pago-check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pago-trazo {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pago-anillo {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}

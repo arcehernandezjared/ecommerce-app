@@ -1,0 +1,55 @@
+<div class="tienda-tema auth-shell d-flex justify-content-center align-items-center py-5">
+  <div class="container d-flex justify-content-center">
+    <div class="card p-5 auth-card">
+      <h3 class="mb-4 text-center">Crear Cuenta</h3>
+
+      @if (mensajeError()) {
+      <div class="alert alert-danger">{{ mensajeError() }}</div>
+      }
+
+      <form [formGroup]="registroForm" (ngSubmit)="onRegistrar()">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-control" formControlName="nombre" />
+            @if (formUtils.isValidField(registroForm, 'nombre')) {
+            <span class="form-text text-danger">{{ formUtils.getFieldError(registroForm, 'nombre') }}</span>
+            }
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Apellidos</label>
+            <input type="text" class="form-control" formControlName="apellidos" />
+            @if (formUtils.isValidField(registroForm, 'apellidos')) {
+            <span class="form-text text-danger">{{ formUtils.getFieldError(registroForm, 'apellidos') }}</span>
+            }
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Correo</label>
+          <input type="email" class="form-control" formControlName="correo" />
+          @if (formUtils.isValidField(registroForm, 'correo')) {
+          <span class="form-text text-danger">{{ formUtils.getFieldError(registroForm, 'correo') }}</span>
+          }
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Teléfono</label>
+          <input type="text" class="form-control" formControlName="telefono" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Contraseña</label>
+          <input type="password" class="form-control" formControlName="password" />
+          @if (formUtils.isValidField(registroForm, 'password')) {
+          <span class="form-text text-danger">{{ formUtils.getFieldError(registroForm, 'password') }}</span>
+          }
+        </div>
+        <button type="submit" class="btn btn-primary w-100" [disabled]="procesando()">
+          {{ procesando() ? 'Creando cuenta...' : 'Crear cuenta' }}
+        </button>
+      </form>
+
+      <p class="text-center mt-3 mb-0">
+        ¿Ya tienes cuenta? <a [routerLink]="['/login']">Inicia sesión</a>
+      </p>
+    </div>
+  </div>
+</div>

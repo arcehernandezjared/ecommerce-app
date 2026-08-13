@@ -1,0 +1,77 @@
+<div class="container panel-tienda">
+  <h1 class="mb-4">Mis Pedidos</h1>
+
+  @if (seleccionado(); as p) {
+  <div class="card mb-4 pedido-detalle-card">
+    <div class="card-body">
+      <h5 class="card-title">Pedido #{{ p.pedidoId }}</h5>
+      <p class="mb-1">Fecha: {{ p.fechaPedido | date:'medium' }}</p>
+      <p class="mb-1">Estado: <strong class="pedido-estado">{{ p.estado }}</strong></p>
+      <p class="mb-1">Dirección de envío: {{ p.direccionTexto }}</p>
+
+      <table class="table table-sm mt-3">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (d of p.detalles; track d.detallePedidoId) {
+          <tr>
+            <td>{{ d.productoNombre }}</td>
+            <td>{{ d.cantidad }}</td>
+            <td>{{ d.precioUnitario | number:'1.2-2' }}</td>
+            <td>{{ d.subtotal | number:'1.2-2' }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+
+      <p class="mb-1">Subtotal: {{ p.subtotal | number:'1.2-2' }}</p>
+      <p class="mb-1">Impuesto: {{ p.impuesto | number:'1.2-2' }}</p>
+      <p class="mb-3"><strong>Total: {{ p.total | number:'1.2-2' }}</strong></p>
+
+      @if (factura(); as fac) {
+      <p class="text-success">Factura #{{ fac.facturaId }} generada el {{ fac.fechaFactura | date:'medium' }}</p>
+      }
+
+      @if (p.estado === 'Pendiente') {
+      <a class="btn btn-primary me-2" [routerLink]="['/tienda/pago', p.pedidoId]">Ir a pagar</a>
+      }
+      <button type="button" class="btn btn-secondary" (click)="cerrarDetalle()">Cerrar</button>
+    </div>
+  </div>
+  }
+
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Total</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of pedidos(); track p.pedidoId) {
+      <tr>
+        <td>{{ p.pedidoId }}</td>
+        <td>{{ p.fechaPedido | date:'short' }}</td>
+        <td>{{ p.estado }}</td>
+        <td>{{ p.total | number:'1.2-2' }}</td>
+        <td>
+          <button type="button" class="btn btn-sm btn-primary" (click)="verDetalle(p)">Ver detalle</button>
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="5" class="text-center">Aún no tienes pedidos.</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

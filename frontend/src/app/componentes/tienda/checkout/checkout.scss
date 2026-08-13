@@ -1,0 +1,12 @@
+.panel-tienda-angosto {
+  max-width: 700px;
+}
+
+.direccion-card {
+  cursor: pointer;
+  border-color: var(--tienda-border, #d5dce0);
+
+  &.border-primary {
+    border-color: var(--tienda-primary, #3498db) !important;
+  }
+}

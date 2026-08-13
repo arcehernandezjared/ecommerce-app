@@ -1,0 +1,56 @@
+<div class="container panel-tienda">
+  <h1 class="mb-4" style="color: aliceblue;">Mi Carrito</h1>
+
+  @if (mensajeError()) {
+  <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  @if (carrito(); as c) {
+    @if (c.items.length === 0) {
+    <p class="text-muted">Tu carrito está vacío. <a [routerLink]="['/tienda']">Ver catálogo</a></p>
+    } @else {
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of c.items; track item.carritoItemId) {
+        <tr>
+          <td>
+            @if (item.productoImagenUrl) {
+            <img [src]="item.productoImagenUrl" class="carrito-item-img rounded" [alt]="item.productoNombre" />
+            }
+          </td>
+          <td>{{ item.productoNombre }}</td>
+          <td>{{ item.precioUnitario | number:'1.2-2' }}</td>
+          <td style="width: 100px">
+            <input type="number" class="form-control form-control-sm" min="1" [max]="item.stockDisponible"
+                   [ngModel]="item.cantidad"
+                   (ngModelChange)="actualizarCantidad(item.carritoItemId, $event)" />
+          </td>
+          <td>{{ item.subtotal | number:'1.2-2' }}</td>
+          <td>
+            <button type="button" class="btn btn-sm btn-outline-danger" (click)="eliminar(item.carritoItemId)">Quitar</button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between align-items-center mt-4">
+      <button type="button" class="btn btn-outline-secondary" (click)="vaciar()">Vaciar carrito</button>
+      <div class="text-end">
+        <p class="fs-4 mb-2">Total: <strong>{{ c.total | number:'1.2-2' }}</strong></p>
+        <button type="button" class="btn btn-primary" (click)="irACheckout()">Proceder al pago</button>
+      </div>
+    </div>
+    }
+  }
+</div>

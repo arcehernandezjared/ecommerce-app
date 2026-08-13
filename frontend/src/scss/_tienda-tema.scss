@@ -1,0 +1,174 @@
+
+
+.tienda-tema {
+  --tienda-primary: #3498db;
+  --tienda-primary-hover: #2980b9;
+  --tienda-primary-rgb: 52, 152, 219;
+  --tienda-dark: #2c3e50;
+  --tienda-text: #b9c5d1;
+  --tienda-muted: #7f8c8d;
+  --tienda-bg: #03131d;
+  --tienda-surface: #03131d;
+  --tienda-border: #d5dce0;
+  --tienda-border-light: #03131d;
+  --tienda-danger: #e74c3c;
+  --tienda-success: #27ae60;
+  --tienda-radius: 8px;
+  --tienda-radius-sm: 6px;
+  --tienda-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --tienda-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --tienda-font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  min-height: 100%;
+  font-family: var(--tienda-font);
+  color: var(--tienda-text);
+  background-color: var(--tienda-bg);
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--tienda-dark);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  a {
+    color: var(--tienda-primary);
+
+    &:hover {
+      color: var(--tienda-primary-hover);
+    }
+  }
+
+  .card {
+    border: none;
+    border-radius: var(--tienda-radius);
+    box-shadow: var(--tienda-shadow);
+  }
+
+  .form-label {
+    color: var(--tienda-dark);
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  .form-control,
+  .form-select {
+    border: 1px solid var(--tienda-border);
+    border-radius: var(--tienda-radius-sm);
+    padding: 0.55rem 0.8rem;
+    color: var(--tienda-text);
+    background-color: var(--tienda-surface);
+
+    &:focus {
+      border-color: var(--tienda-primary);
+      box-shadow: 0 0 0 3px rgba(var(--tienda-primary-rgb), 0.12);
+    }
+  }
+
+  .btn {
+    border-radius: var(--tienda-radius-sm);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-primary {
+    --cui-btn-color: #fff;
+    --cui-btn-bg: var(--tienda-primary);
+    --cui-btn-border-color: var(--tienda-primary);
+    --cui-btn-hover-color: #fff;
+    --cui-btn-hover-bg: var(--tienda-primary-hover);
+    --cui-btn-hover-border-color: var(--tienda-primary-hover);
+    --cui-btn-active-bg: var(--tienda-primary-hover);
+    --cui-btn-active-border-color: var(--tienda-primary-hover);
+    --cui-btn-disabled-bg: #a9b6c2;
+    --cui-btn-disabled-border-color: #a9b6c2;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(var(--tienda-primary-rgb), 0.3);
+    }
+  }
+
+  .btn-outline-primary {
+    --cui-btn-color: var(--tienda-primary);
+    --cui-btn-border-color: var(--tienda-primary);
+    --cui-btn-hover-bg: var(--tienda-primary);
+    --cui-btn-hover-border-color: var(--tienda-primary);
+  }
+
+  .btn-secondary,
+  .btn-outline-secondary {
+    --cui-btn-color: var(--tienda-text);
+    --cui-btn-border-color: var(--tienda-border);
+    --cui-btn-hover-bg: var(--tienda-border);
+    --cui-btn-hover-color: var(--tienda-dark);
+  }
+
+  .btn-outline-danger {
+    --cui-btn-hover-bg: var(--tienda-danger);
+    --cui-btn-hover-border-color: var(--tienda-danger);
+  }
+
+  .btn-link {
+    color: var(--tienda-primary);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      color: var(--tienda-primary-hover);
+    }
+  }
+
+  .alert {
+    border: none;
+    border-radius: var(--tienda-radius-sm);
+  }
+
+  .table {
+    --cui-table-color: var(--tienda-text);
+    --cui-table-bg: transparent;
+
+    thead {
+      background-color: var(--tienda-dark);
+      color: #fff;
+
+      th {
+        font-weight: 600;
+        border: none;
+        padding: 0.75rem;
+      }
+    }
+
+    td {
+      vertical-align: middle;
+      padding: 0.75rem;
+    }
+  }
+
+  .list-group-item {
+    border-color: var(--tienda-border-light);
+    color: var(--tienda-text);
+  }
+
+  // Panel de contenido genérico (catálogo, carrito, checkout, pago, mis pedidos...)
+  .panel-tienda {
+    background-color: var(--tienda-surface);
+    padding: 30px;
+    border-radius: var(--tienda-radius);
+    box-shadow: var(--tienda-shadow);
+    margin-top: 20px;
+  }
+
+  // Pantallas de autenticación (login, registro)
+  &.auth-shell {
+    min-height: 100vh;
+  }
+
+  .auth-card {
+    max-width: 440px;
+    width: 100%;
+    border: none;
+    border-radius: var(--tienda-radius);
+    box-shadow: var(--tienda-shadow-md);
+  }
+}

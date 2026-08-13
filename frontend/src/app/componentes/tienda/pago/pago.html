@@ -1,0 +1,52 @@
+<div class="container panel-tienda panel-tienda-angosto">
+  <h1 class="mb-4" style="color: aliceblue;">Pago</h1>
+
+  @if (mensajeError()) {
+  <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  @if (pagado()) {
+  <div class="pago-exito text-center">
+    <div class="pago-exito-sello">
+      <span class="pago-exito-anillo"></span>
+      <span class="pago-exito-anillo pago-exito-anillo-2"></span>
+      <svg class="pago-check" viewBox="0 0 52 52">
+        <circle class="pago-check-circulo" cx="26" cy="26" r="24" fill="none" />
+        <path class="pago-check-marca" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+      </svg>
+    </div>
+    <p class="pago-exito-titulo">Pago aprobado</p>
+    <p class="pago-exito-monto">{{ pedido()?.total | number:'1.2-2' }}</p>
+    <p class="pago-exito-detalle">Pedido #{{ pedido()?.pedidoId }} confirmado</p>
+    <button type="button" class="btn btn-primary mt-2" (click)="irAMisPedidos()">Ver mis pedidos</button>
+  </div>
+  } @else if (pedido(); as p) {
+    @if (p.estado !== 'Pendiente') {
+    <div class="alert alert-info">Este pedido ya fue procesado (estado: {{ p.estado }}).</div>
+    } @else {
+    <p>Pedido #{{ p.pedidoId }}</p>
+    <p class="fs-4">Total a pagar: <strong>{{ p.total | number:'1.2-2' }}</strong></p>
+
+    <form [formGroup]="pagoForm" (ngSubmit)="pagar()">
+      <div class="mb-3">
+        <label class="form-label">Método de pago</label>
+        <select class="form-select" formControlName="metodoPago">
+          <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
+          <option value="Tarjeta de Débito">Tarjeta de Débito</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Número de tarjeta (simulado)</label>
+        <input type="text" class="form-control" placeholder="4111 1111 1111 1111" formControlName="numeroTarjeta" />
+        @if (formUtils.isValidField(pagoForm, 'numeroTarjeta')) {
+        <span class="form-text text-danger">Formato de tarjeta no válido.</span>
+        }
+      </div>
+      <p class="text-muted small">Este es un pago simulado con fines académicos; no se procesa ningún cobro real.</p>
+      <button type="submit" class="btn btn-primary w-100 mt-3" [disabled]="procesando()">
+        {{ procesando() ? 'Procesando...' : 'Pagar' }}
+      </button>
+    </form>
+    }
+  }
+</div>

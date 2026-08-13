@@ -1,0 +1,79 @@
+<div class="container panel-tienda panel-tienda-angosto">
+  <h1 class="mb-4">Finalizar Compra</h1>
+
+  @if (mensajeError()) {
+  <div class="alert alert-danger">{{ mensajeError() }}</div>
+  }
+
+  <h5>Dirección de envío</h5>
+
+  @if (direcciones().length > 0) {
+  <div class="mb-3">
+    @for (d of direcciones(); track d.direccionId) {
+    <div class="card mb-2 direccion-card" [class.border-primary]="direccionSeleccionada === d.direccionId"
+         (click)="direccionSeleccionada = d.direccionId">
+      <div class="card-body py-2 d-flex align-items-center gap-2">
+        <input type="radio" name="direccion" [checked]="direccionSeleccionada === d.direccionId"
+               (change)="direccionSeleccionada = d.direccionId" />
+        <div>
+          <strong>{{ d.etiqueta }}</strong> &mdash; {{ d.linea1 }}, {{ d.ciudad }}, {{ d.provincia }}, {{ d.pais }}
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  <button type="button" class="btn btn-link ps-0" (click)="mostrarFormNuevaDireccion.set(!mostrarFormNuevaDireccion())">
+    {{ mostrarFormNuevaDireccion() ? 'Cancelar' : '+ Agregar nueva dirección' }}
+  </button>
+  }
+
+  @if (mostrarFormNuevaDireccion()) {
+  <form [formGroup]="nuevaDireccionForm" (ngSubmit)="guardarNuevaDireccion()" class="border rounded p-3 mt-2">
+    <div class="row g-2">
+      <div class="col-md-4">
+        <label class="form-label">Etiqueta</label>
+        <input type="text" class="form-control" formControlName="etiqueta" />
+      </div>
+      <div class="col-md-8">
+        <label class="form-label">Dirección</label>
+        <input type="text" class="form-control" formControlName="linea1" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Ciudad</label>
+        <input type="text" class="form-control" formControlName="ciudad" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Provincia/Estado</label>
+        <input type="text" class="form-control" formControlName="provincia" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Código Postal</label>
+        <input type="text" class="form-control" formControlName="codigoPostal" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">País</label>
+        <input type="text" class="form-control" formControlName="pais" />
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary w-100 mt-3">Guardar dirección</button>
+  </form>
+  }
+
+  @if (carrito(); as c) {
+  <hr class="my-4" />
+  <h5>Resumen</h5>
+  <ul class="list-group mb-3">
+    @for (item of c.items; track item.carritoItemId) {
+    <li class="list-group-item d-flex justify-content-between">
+      <span>{{ item.productoNombre }} x{{ item.cantidad }}</span>
+      <span>{{ item.subtotal | number:'1.2-2' }}</span>
+    </li>
+    }
+  </ul>
+  <p class="fs-5 text-end">Total: <strong>{{ c.total | number:'1.2-2' }}</strong></p>
+  }
+
+  <button type="button" class="btn btn-primary w-100 mt-4" [disabled]="procesando()" (click)="confirmarPedido()">
+    {{ procesando() ? 'Procesando...' : 'Confirmar Pedido' }}
+  </button>
+</div>

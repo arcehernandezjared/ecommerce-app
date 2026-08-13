@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+
+.pedido-detalle-card {
+  border-left: 4px solid var(--tienda-primary, #3498db) !important;
+}
+
+.pedido-estado {
+  color: var(--tienda-primary, #3498db);
+}

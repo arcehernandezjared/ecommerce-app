@@ -1,0 +1,37 @@
+<div class="tienda-tema d-flex flex-column min-vh-100">
+  <nav class="tienda-navbar navbar navbar-expand-md">
+    <div class="container">
+      <a class="navbar-brand" [routerLink]="['/tienda']">Tienda Latina</a>
+      <div class="d-flex gap-2 align-items-center ms-auto">
+        <a class="nav-link-tienda fw-bold" [routerLink]="['/tienda']">Catálogo</a>
+
+        @if (auth.esCliente()) {
+        <a class="nav-link-tienda nav-link-carrito fw-bold" [routerLink]="['/tienda/carrito']">
+          Carrito
+          @if (carritoService.totalItems() > 0) {
+          <span class="badge-carrito">{{ carritoService.totalItems() }}</span>
+          }
+        </a>
+        <a class="nav-link-tienda fw-bold" [routerLink]="['/tienda/mis-pedidos']">Mis pedidos</a>
+        <span class="nav-usuario" style="font-family: Verdana, Geneva, Tahoma, sans-serif;">{{ auth.usuarioActual()?.nombre }}</span>
+        <button type="button" class="btn-salir-tienda" (click)="cerrarSesion()">Salir</button>
+        } @else if (auth.esAdmin()) {
+        <a class="nav-link-tienda fw-bold" [routerLink]="['/admin/productos']">Panel admin</a>
+        <span class="nav-usuario" style="font-family: Verdana, Geneva, Tahoma, sans-serif;">{{ auth.usuarioActual()?.nombre }}</span>
+        <button type="button" class="btn-salir-tienda" (click)="cerrarSesion()">Salir</button>
+        } @else {
+        <a class="nav-link-tienda fw-bold" [routerLink]="['/login']">Ingresar</a>
+        <a class="nav-link-tienda nav-link-tienda-cta fw-bold" [routerLink]="['/registro']">Crear cuenta</a>
+        }
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 py-4">
+    <router-outlet />
+  </main>
+
+  <footer class="tienda-footer text-center py-4">
+    <small>Tienda Latina &mdash; Proyecto académico de e-commerce</small>
+  </footer>
+</div>

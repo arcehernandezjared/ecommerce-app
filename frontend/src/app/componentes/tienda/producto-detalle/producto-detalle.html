@@ -1,0 +1,60 @@
+<div class="detalle-producto" [style.background-color]="fondoProducto(producto())">
+  <a [routerLink]="['/tienda']" class="detalle-volver">
+    <svg class="detalle-volver-icono" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6" />
+    </svg>
+    Volver al catálogo
+  </a>
+
+  @if (mensajeError()) {
+  <div class="alert alert-danger detalle-alerta">{{ mensajeError() }}</div>
+  }
+
+  @if (producto(); as p) {
+  <div class="detalle-escenario">
+    @if (p.imagenUrl) {
+    <img [src]="p.imagenUrl" [alt]="p.nombre" class="detalle-imagen" />
+    } @else {
+    <div class="detalle-imagen detalle-sin-imagen d-flex align-items-center justify-content-center">
+      Sin imagen
+    </div>
+    }
+  </div>
+
+  <div class="detalle-panel">
+    <div class="detalle-panel-card">
+      <h2 class="detalle-nombre">{{ p.nombre }}</h2>
+      <p class="detalle-descripcion">{{ p.descripcion }}</p>
+
+      <div class="detalle-linea"></div>
+
+      @if (p.color) {
+      <div class="detalle-fila-color">
+        <span class="detalle-etiqueta">COLOR</span>
+        <span class="detalle-color-nombre">[ {{ p.color.toUpperCase() }} ]</span>
+        <span class="detalle-punto-color" [style.background-color]="fondoProducto(p)"></span>
+      </div>
+      }
+
+      <div class="detalle-linea"></div>
+
+      <div class="detalle-info-caja">
+        <span class="detalle-etiqueta">{{ p.categoriaNombre.toUpperCase() }}</span>
+        <span>{{ p.stock > 0 ? p.stock + ' unidades disponibles' : 'Sin stock disponible' }}</span>
+      </div>
+
+      @if (mensaje()) {
+      <div class="alert alert-success mt-3 mb-0 py-2">{{ mensaje() }}</div>
+      }
+    </div>
+
+    <div class="detalle-panel-footer">
+      <input type="number" class="detalle-cantidad" min="1" [max]="p.stock" [(ngModel)]="cantidad" />
+      <button type="button" class="detalle-btn-agregar" [disabled]="p.stock === 0" (click)="agregarAlCarrito()">
+        {{ p.stock === 0 ? 'AGOTADO' : 'AGREGAR AL CARRITO' }}
+      </button>
+      <span class="detalle-precio">{{ p.precio | number:'1.2-2' }}</span>
+    </div>
+  </div>
+  }
+</div>
