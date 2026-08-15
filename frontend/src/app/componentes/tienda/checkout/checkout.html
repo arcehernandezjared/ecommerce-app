@@ -66,11 +66,11 @@
     @for (item of c.items; track item.carritoItemId) {
     <li class="list-group-item d-flex justify-content-between">
       <span>{{ item.productoNombre }} x{{ item.cantidad }}</span>
-      <span>{{ item.subtotal | number:'1.2-2' }}</span>
+      <span>{{ item.subtotal | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</span>
     </li>
     }
   </ul>
-  <p class="fs-5 text-end">Total: <strong>{{ c.total | number:'1.2-2' }}</strong></p>
+  <p class="fs-5 text-end">Total: <strong>{{ c.total | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</strong></p>
   }
 
   <button type="button" class="btn btn-primary w-100 mt-4" [disabled]="procesando()" (click)="confirmarPedido()">

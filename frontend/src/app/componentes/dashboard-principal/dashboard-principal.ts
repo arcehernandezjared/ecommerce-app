@@ -25,12 +25,12 @@ export const navItems: INavData[] = [
   {
     name: 'Categorías',
     url: '/admin/categorias',
-    iconComponent: { name: 'cil-tags' }
+    icon: 'icono-categorias'
   },
   {
     name: 'Productos',
     url: '/admin/productos',
-    iconComponent: { name: 'cil-basket' }
+    icon: 'icono-productos'
   },
   {
     title: true,
@@ -39,12 +39,12 @@ export const navItems: INavData[] = [
   {
     name: 'Clientes',
     url: '/admin/clientes',
-    iconComponent: { name: 'cil-user' }
+    icon: 'icono-clientes'
   },
   {
     name: 'Pedidos',
     url: '/admin/pedidos',
-    iconComponent: { name: 'cil-notes' }
+    icon: 'icono-pedidos'
   }
 ];
 
@@ -52,7 +52,7 @@ export const navItems: INavData[] = [
   selector: 'app-dashboard-principal',
   standalone: true,
   imports: [
-    AvatarComponent,
+  
     ContainerComponent,
     DefaultFooter,
     DefaultHeader,

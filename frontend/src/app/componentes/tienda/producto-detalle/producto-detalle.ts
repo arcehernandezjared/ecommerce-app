@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProductosService } from '../../../services/productos';
@@ -11,7 +11,7 @@ import { FormUtils } from '../../../utilitarios/utils';
 @Component({
   selector: 'app-producto-detalle',
   standalone: true,
-  imports: [DecimalPipe, FormsModule, RouterLink],
+  imports: [CurrencyPipe, FormsModule, RouterLink],
   templateUrl: './producto-detalle.html',
   styleUrl: './producto-detalle.scss'
 })

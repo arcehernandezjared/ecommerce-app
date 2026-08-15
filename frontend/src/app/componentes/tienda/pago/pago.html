@@ -16,7 +16,7 @@
       </svg>
     </div>
     <p class="pago-exito-titulo">Pago aprobado</p>
-    <p class="pago-exito-monto">{{ pedido()?.total | number:'1.2-2' }}</p>
+    <p class="pago-exito-monto">{{ pedido()?.total | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</p>
     <p class="pago-exito-detalle">Pedido #{{ pedido()?.pedidoId }} confirmado</p>
     <button type="button" class="btn btn-primary mt-2" (click)="irAMisPedidos()">Ver mis pedidos</button>
   </div>
@@ -25,7 +25,7 @@
     <div class="alert alert-info">Este pedido ya fue procesado (estado: {{ p.estado }}).</div>
     } @else {
     <p>Pedido #{{ p.pedidoId }}</p>
-    <p class="fs-4">Total a pagar: <strong>{{ p.total | number:'1.2-2' }}</strong></p>
+    <p class="fs-4">Total a pagar: <strong>{{ p.total | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</strong></p>
 
     <form [formGroup]="pagoForm" (ngSubmit)="pagar()">
       <div class="mb-3">
@@ -42,7 +42,7 @@
         <span class="form-text text-danger">Formato de tarjeta no válido.</span>
         }
       </div>
-      <p class="text-muted small">Este es un pago simulado con fines académicos; no se procesa ningún cobro real.</p>
+      <p class="text  small" style="color: aliceblue;">Este es un pago simulado.No se procesa ningún cobro real.</p>
       <button type="submit" class="btn btn-primary w-100 mt-3" [disabled]="procesando()">
         {{ procesando() ? 'Procesando...' : 'Pagar' }}
       </button>

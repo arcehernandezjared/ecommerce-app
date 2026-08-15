@@ -1,5 +1,5 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, inject, OnInit, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { ColComponent } from '@coreui/angular';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormUtils } from '../../../utilitarios/utils';
@@ -11,7 +11,7 @@ import { ICategoria } from '../../../model/ICategoria';
 @Component({
   selector: 'app-productos',
   standalone: true,
-  imports: [ColComponent, ReactiveFormsModule, FormsModule, DecimalPipe],
+  imports: [ColComponent, ReactiveFormsModule, FormsModule, CurrencyPipe],
   templateUrl: './productos.html',
   styleUrl: './productos.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

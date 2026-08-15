@@ -183,7 +183,7 @@
                             <td>{{ item.sku }}</td>
                             <td>{{ item.nombre }}</td>
                             <td>{{ item.categoriaNombre }}</td>
-                            <td>{{ item.precio | number:'1.2-2' }}</td>
+                            <td>{{ item.precio | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</td>
                             <td>{{ item.stock }}</td>
                             <td>{{ item.activo ? 'Sí' : 'No' }}</td>
                             <td>

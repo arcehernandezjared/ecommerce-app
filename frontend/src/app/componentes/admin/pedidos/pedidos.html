@@ -40,16 +40,16 @@
                             <tr>
                               <td>{{ d.productoNombre }}</td>
                               <td>{{ d.cantidad }}</td>
-                              <td>{{ d.precioUnitario | number:'1.2-2' }}</td>
-                              <td>{{ d.subtotal | number:'1.2-2' }}</td>
+                              <td>{{ d.precioUnitario | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</td>
+                              <td>{{ d.subtotal | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</td>
                             </tr>
                             }
                           </tbody>
                         </table>
 
-                        <p class="mb-1">Subtotal: {{ pedido.subtotal | number:'1.2-2' }}</p>
-                        <p class="mb-1">Impuesto: {{ pedido.impuesto | number:'1.2-2' }}</p>
-                        <p class="mb-1"><strong>Total: {{ pedido.total | number:'1.2-2' }}</strong></p>
+                        <p class="mb-1">Subtotal: {{ pedido.subtotal | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</p>
+                        <p class="mb-1">Impuesto: {{ pedido.impuesto | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</p>
+                        <p class="mb-1"><strong>Total: {{ pedido.total | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</strong></p>
 
                         @if (factura(); as fac) {
                         <p class="mb-1 text-success">Factura #{{ fac.facturaId }} generada el {{ fac.fechaFactura | date:'medium' }}</p>
@@ -88,7 +88,7 @@
                             <td>{{ item.clienteNombre }}</td>
                             <td>{{ item.fechaPedido | date:'short' }}</td>
                             <td>{{ item.estado }}</td>
-                            <td>{{ item.total | number:'1.2-2' }}</td>
+                            <td>{{ item.total | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</td>
                             <td>
                               <button type="button" class="btn btn-sm btn-primary" (click)="verDetalle(item)">Ver detalle</button>
                             </td>

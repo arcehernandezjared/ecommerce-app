@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CarritoService } from '../../../services/carrito';
@@ -9,7 +9,7 @@ import { FormUtils } from '../../../utilitarios/utils';
 @Component({
   selector: 'app-carrito',
   standalone: true,
-  imports: [DecimalPipe, FormsModule, RouterLink],
+  imports: [CurrencyPipe, FormsModule, RouterLink],
   templateUrl: './carrito.html',
   styleUrl: './carrito.scss'
 })

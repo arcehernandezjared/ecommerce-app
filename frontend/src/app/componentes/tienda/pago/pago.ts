@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PedidosService } from '../../../services/pedidos';
@@ -10,7 +10,7 @@ import { FormUtils } from '../../../utilitarios/utils';
 @Component({
   selector: 'app-pago',
   standalone: true,
-  imports: [DecimalPipe, ReactiveFormsModule],
+  imports: [CurrencyPipe, ReactiveFormsModule],
   templateUrl: './pago.html',
   styleUrl: './pago.scss'
 })

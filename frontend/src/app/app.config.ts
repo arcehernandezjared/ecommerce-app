@@ -24,8 +24,6 @@ import {
 
 } from '@angular/router';
 
-import { IconSetService } from '@coreui/icons-angular';
-
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -59,8 +57,6 @@ export const appConfig: ApplicationConfig = {
       withHashLocation()
 
     ),
-
-    IconSetService,
 
     provideAnimationsAsync(),
 

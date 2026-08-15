@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { PedidosService } from '../../../services/pedidos';
 import { FacturasService } from '../../../services/facturas';
@@ -9,7 +9,7 @@ import { IFactura } from '../../../model/IFactura';
 @Component({
   selector: 'app-mis-pedidos',
   standalone: true,
-  imports: [DecimalPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, DatePipe, RouterLink],
   templateUrl: './mis-pedidos.html',
   styleUrl: './mis-pedidos.scss'
 })

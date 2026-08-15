@@ -39,7 +39,7 @@
             <a [routerLink]="['/tienda/producto', p.productoId]" class="text-decoration-none">{{ p.nombre }}</a>
           </h6>
           <p class="producto-categoria mb-2">{{ p.categoriaNombre }}</p>
-          <p class="producto-precio mb-3">{{ p.precio | number:'1.2-2' }}</p>
+          <p class="producto-precio mb-3">{{ p.precio | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</p>
           <button type="button" class="btn btn-primary btn-sm mt-auto" [disabled]="p.stock === 0"
                   (click)="agregarAlCarrito(p)">
             {{ p.stock === 0 ? 'Agotado' : 'Agregar al carrito' }}

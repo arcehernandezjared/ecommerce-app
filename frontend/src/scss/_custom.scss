@@ -15,3 +15,33 @@
 .select-week .calendar-row.current {
   cursor: pointer;
 }
+
+// Iconos del sidebar del admin (imágenes propias en vez de los iconos de CoreUI).
+// Los archivos van en frontend/public/icons/ y se sirven desde la raíz del sitio.
+.icono-categorias,
+.icono-productos,
+.icono-clientes,
+.icono-pedidos {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.icono-categorias {
+  background-image: url("/icons/categorias.png");
+}
+
+.icono-productos {
+  background-image: url("/icons/producto.png");
+}
+
+.icono-clientes {
+  background-image: url("/icons/clientes.png");
+}
+
+.icono-pedidos {
+  background-image: url("/icons/pedidos.png");
+}

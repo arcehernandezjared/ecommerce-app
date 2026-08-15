@@ -1,5 +1,5 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, inject, OnInit, signal } from '@angular/core';
-import { DecimalPipe, DatePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ColComponent } from '@coreui/angular';
 import { FormsModule } from '@angular/forms';
 import { FormUtils } from '../../../utilitarios/utils';
@@ -11,7 +11,7 @@ import { IFactura } from '../../../model/IFactura';
 @Component({
   selector: 'app-pedidos-admin',
   standalone: true,
-  imports: [ColComponent, FormsModule, DecimalPipe, DatePipe],
+  imports: [ColComponent, FormsModule, CurrencyPipe, DatePipe],
   templateUrl: './pedidos.html',
   styleUrl: './pedidos.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

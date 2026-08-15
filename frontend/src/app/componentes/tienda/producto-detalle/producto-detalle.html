@@ -53,7 +53,7 @@
       <button type="button" class="detalle-btn-agregar" [disabled]="p.stock === 0" (click)="agregarAlCarrito()">
         {{ p.stock === 0 ? 'AGOTADO' : 'AGREGAR AL CARRITO' }}
       </button>
-      <span class="detalle-precio">{{ p.precio | number:'1.2-2' }}</span>
+      <span class="detalle-precio">{{ p.precio | currency:'CRC':'symbol':'1.2-2':'es-CR' }}</span>
     </div>
   </div>
   }

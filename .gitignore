@@ -17,3 +17,6 @@ backend/src/SistemaParqueos.API/wwwroot/images/productos/*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Respaldos de base de datos
+*.bak

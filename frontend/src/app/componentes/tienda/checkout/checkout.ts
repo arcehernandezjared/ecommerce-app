@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { DireccionesService } from '../../../services/direcciones';
@@ -12,7 +12,7 @@ import { FormUtils } from '../../../utilitarios/utils';
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [DecimalPipe, FormsModule, ReactiveFormsModule],
+  imports: [CurrencyPipe, FormsModule, ReactiveFormsModule],
   templateUrl: './checkout.html',
   styleUrl: './checkout.scss'
 })
